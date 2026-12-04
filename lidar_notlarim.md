@@ -29,6 +29,17 @@ Aracın kendi kendine güvenle gidebilmesi için etrafında ne olup bittiğini t
 
 * Kameradan gelen görüntüler düzenli piksel karelerinden oluşur ama LiDAR bize **3D Nokta Bulutu (Point Cloud)** denen uzayda serbest duran milyonlarca noktadan oluşan yapılandırılmamış bir veri üretiyor
 * Otonom sürüş yazılımlarında (örneğin ROS) bu veriler genelde `.pcd` `.bin` veya `.las` formatlarında işleniyor
+   > [!NOTE] ROS *Robot Operating System*: Telefonlarda Android/iOS, bilgisayarlarda Windows neyse robotlar ve sürücüsüz arabalar için ROS da o. Sensörlerin kameraların ve motorların birbiriyle konuşmasını sağlayan ana yazılım
+   > 
+   > .pcd, .bin ve .las : Nasıl ki fotoğraflar .jpg, müzikler .mp3, belgeler .pdf olarak kaydediliyorsa yukarıdaki 3 boyutlu nokta haritaları da bilgisayara bu dosya uzantılarıyla kaydedilir
+   > 
+   > .pcd: Robot yazılımlarının (ROS) en kolay okuyup işlediği 3 boyutlu nokta dosyası.
+   > 
+   > .bin: İçinde ekstra açıklama olmayan yapay zekânın çok hızlı okuyup öğrenebilmesi için sadeleştirilmiş dosya.
+   > 
+   > .las: Genellikle büyük yol ve şehir haritaları çıkarılırken kullanılan GPS konum bilgisini de barındıran harita dosyası. 
+
+
 * **Her bir noktanın içinde 4 temel bilgi var $(X, Y, Z, I)$**
   * **$X, Y, Z$ (Uzamsal Koordinatlar)** Sensörü merkez $(0,0,0)$ kabul ederek noktanın araca göre sağ sol enlem ön arka boylam ve yerden yükseklik değerlerini tutar
   * **$I$ (Intensity / Yansıma Yoğunluğu)** Lazer ışınının çarptığı yüzeyden ne kadar parlak geri döndüğünü gösterir asfalt ışığı emer ve düşük değer verir ama beyaz şerit çizgileri trafik levhaları ve araç plakaları ışığı çok güçlü yansıttığı için yüksek değer verir yani sistem şerit çizgilerini buradan bile okuyabilir
