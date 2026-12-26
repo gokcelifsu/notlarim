@@ -41,6 +41,9 @@ Tek bir container'ı hızlıca deneyeceksem `docker run` yetiyor. Ama servis ad�
 - `permission denied` (`docker.sock`): Kullanıcı `docker` grubunda değilse ya da grup değişikliği yeni açılan terminale henüz yansımadıysa çıkıyor. Oturumu kapatıp açmak veya grubu yenilemek gerekiyor.
 - Port çakışması: Arka planda eski bir süreç aynı portu tutuyorsa yeni başlatma hata veriyor.
 
+## Rosbag2:
+Topic mesajlarını kaydedip sonra aynı zamanlamayla oynatır araç olmadan test yapabiliriz.
+
 ## ROS'a bağlanma yolları: rosbridge ve UDP köprüsü
 Container içindeki kodun doğrudan ROS 2 ile konuşabilmesi için iki yol var. Ben **rosbridge** tarafını seçtim çünkü sıfırdan mesaj taşıma düzeni kurmakla uğraşmak istemedim.
 - **rosbridge (seçtiğim yol):** Hazır bir köprü sunduğu için container içindeki kodu ROS 2 Foxy'ye bağlamak daha pratik oluyor; ekstra haberleşme protokolü yazmaya gerek kalmıyor. Buna karşılık ana bilgisayarda `rosbridge` servisinin hep açık kalması gerekiyor. Ayrıca port çakışması, servisin kapanması ya da bağlantı kopması gibi durumlarda nerede takıldığını anlamak için ekstra kontrol ve log bakma işi çıkıyor.
