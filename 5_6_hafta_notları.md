@@ -17,6 +17,11 @@ Kendi ortamımı tarif ettiğim reçete gibi:
 - `CMD`: Container açıldığında varsayılan olarak hangi komutun çalışacağını söylüyor.
 - `WORKDIR`: İçeride çalışılacak varsayılan klasörü seçer.
 
+`from taban` katman > hazır python
+`workdir` ikinci katman > klasör
+`run` üçüncü katman > paketler
+`copy` dördüncü katman > kod
+
 Not: `RUN` build sırasında bir kere çalışıp katman üretiyor, `CMD` ise container her başlatıldığında devreye giriyor. (mesela `pip install roslibpy` bir kere yapılır ve image içine gömülür sonraki her açılışta hazırdır.)
 
 ## 4. Temel komutlar ve ne işe yaradıkları
