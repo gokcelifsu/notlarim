@@ -24,7 +24,7 @@ Not: `RUN` build sırasında bir kere çalışıp katman üretiyor, `CMD` ise co
 - `docker images`: Bilgisayardaki image'ları listeliyor.
 - `docker run -it --rm ubuntu:20.04`: Etkileşimli terminal açıyor (`-it`), iş bitip çıkınca container'ı otomatik siliyor (`--rm`).
 - `docker ps` / `docker ps -a`: O an çalışan containerları (ps) ya da durmuş olanlar dahil hepsini gösteriyor (ps -a)
-- `docker exec -it <container> bash`: Zaten çalışan container'ın içine ikinci bir terminal açıyor.
+- `docker exec -it <container> bash`: Zaten çalışan container'ın içine ikinci bir terminal açıyor. (exec çalışanın içine girer)
 - `docker stop`: Container'ı düzgünce durduruyor.
 - `docker rm`: Durmuş container'ı siliyor.
 - `docker rmi`: Image'ı diskten kaldırıyor.
