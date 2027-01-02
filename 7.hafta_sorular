@@ -1,0 +1,60 @@
+# ROS Sorular
+
+## 1 catkin_make ile colcon build farkı ne
+
+ikisi de yazdığımız robot kodlarını derliyor
+yani bilgisayarın çalıştırabileceği hale getiriyor
+
+- catkin_make → eski olan ROS 1 de
+  bitince build ve devel klasörleri oluşuyor
+- colcon build → yeni olan ROS 2 de
+  bitince build install log klasörleri oluşuyor
+
+## 2 node ve topic ne
+
+node tek bir işe bakan program parçası
+mesela kamerayı çalıştıran ayrı bir node
+tekerlekleri döndüren ayrı bir node
+
+topic de bu node ların haberleştiği kanal
+bir node kanala mesaj koyuyor öbürü oradan alıyor
+
+robot örneği
+- kamera node u görüntüleri /kamera_goruntusu topic ine sürekli yolluyor
+- engel algılama node u bu topic i dinliyor
+- gelen görüntüye bakıp önünde engel var mı anlıyor
+
+## 3 ros2 run ile ros2 launch farkı ne
+
+- ros2 run → tek node çalıştırıyor küçük denemelerde pratik
+- ros2 launch → birden çok node u ayarlarıyla tek komutta açıyor
+
+gerçek robotta çok fazla node olabiliyor
+hepsini tek tek açmak yerine launch dosyası kullanılıyor
+
+## 4 derleyince neden source install/setup.bash yazıyoruz
+
+derleme bitiyor ama terminal yeni paketin yerini henüz bilmiyor
+bu komutla çalışma alanını ve paketleri terminale tanıtıyoruz
+yazmazsak ros2 run ya da launch paketi bulamayıp hata verebilir
+yeni terminal açınca tekrar yazmak lazım
+
+## çalışmayan adım ve hata mesajı 
+
+komut
+```
+ros2 run benim_paketim benim_node
+```
+
+hata
+```
+Package 'benim_paketim' not found
+```
+
+olası sebep derlemeden sonra source yapmamak
+denenecek çözüm
+```
+source install/setup.bash
+```
+sonra komutu tekrar çalıştırıyoruz
+hâlâ bulamazsa paket adını ve derlemenin hatasız bittiğini kontrol ederiz
